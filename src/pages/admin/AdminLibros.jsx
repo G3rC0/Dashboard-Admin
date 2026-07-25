@@ -34,6 +34,7 @@ export default function AdminLibros() {
       await refetch();
       setModalOpen(false);
     } catch (err) {
+        console.error(err);
       showToast("Ocurrió un error al guardar", "error");
     } finally {
       setSaving(false);
@@ -48,6 +49,7 @@ export default function AdminLibros() {
       showToast("Libro eliminado");
       setDeleteTarget(null);
     } catch (err) {
+        console.error(err);
       showToast("Ocurrió un error al eliminar", "error");
     } finally {
       setSaving(false);
@@ -99,6 +101,7 @@ export default function AdminLibros() {
 
       <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={editingLibro ? "Editar libro" : "Nuevo libro"}>
         <LibroForm
+          key={editingLibro?.libro_id ?? "nuevo"}
           initialData={editingLibro}
           editoriales={editoriales || []}
           onSubmit={handleSubmit}

@@ -12,10 +12,12 @@ export function useApi(serviceFn, deps = []) {
       const result = await serviceFn();
       setData(result);
     } catch (err) {
+      console.error(err);
       setError(err.message || "Error al cargar datos");
     } finally {
       setLoading(false);
     }
+      // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 
   useEffect(() => {

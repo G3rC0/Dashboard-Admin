@@ -45,6 +45,15 @@ export const libroService = {
     // FUTURO: return fetch("/api/libros").then(r => r.json())
     return [...libros];
   },
+  search: async (query) => {
+    await delay(200);
+    const q = query.toLowerCase().trim();
+    if (!q) return [];
+    return libros.filter(
+      (l) => l.titulo.toLowerCase().includes(q) || l.isbn.toLowerCase().includes(q)
+    );
+    // FUTURO: return fetch(`/api/libros/search?q=${query}`).then(r => r.json())
+  },
 
   create: async (data) => {
     await delay();
@@ -163,5 +172,28 @@ export const statsService = {
         resenas.reduce((acc, r) => acc + r.calificacion, 0) / (resenas.length || 1)
       ).toFixed(1),
     };
+  },
+};
+// ---------- AUTENTICACIÓN (simulada por ahora) ----------
+const currentAdmin = {
+  persona_id: 1,
+  nombre: "Gerson",
+  apellido: "Admin",
+  email: "admin@libris.com",
+  cargo: "Administrador General",
+};
+
+export const authService = {
+  getCurrentAdmin: async () => {
+    await delay(200);
+    // FUTURO: return fetch("/api/auth/me").then(r => r.json())
+    return currentAdmin;
+  },
+
+  logout: async () => {
+    await delay(300);
+    localStorage.removeItem("libris_admin_token");
+    // FUTURO: return fetch("/api/auth/logout", { method: "POST" })
+    return true;
   },
 };

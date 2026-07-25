@@ -2,8 +2,10 @@ import { useState } from "react";
 import { Outlet, NavLink } from "react-router-dom";
 import {
   LayoutDashboard, BookOpen, ClipboardList, ShieldCheck,
-  MessageSquare, ChevronLeft, ChevronRight, Search, Bell, Sparkles,
+  MessageSquare, ChevronLeft, ChevronRight, Sparkles,
 } from "lucide-react";
+import SearchBar from "../components/admin/SearchBar";
+import ProfileMenu from "../components/admin/ProfileMenu";
 
 const links = [
   { to: "dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -18,7 +20,6 @@ export default function AdminLayout() {
 
   return (
     <div className="flex h-screen bg-bg">
-      {/* Sidebar */}
       <aside
         className={`${open ? "w-64" : "w-20"} shrink-0 border-r border-border
         bg-bg-card transition-all duration-300 flex flex-col`}
@@ -61,27 +62,10 @@ export default function AdminLayout() {
         </button>
       </aside>
 
-      {/* Main */}
       <div className="flex-1 flex flex-col overflow-hidden">
         <header className="flex items-center justify-between px-8 py-4 border-b border-border">
-          <div className="relative w-80">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
-            <input
-              placeholder="Buscar libro, usuario..."
-              className="w-full bg-bg-hover border border-border rounded-lg pl-9 pr-3 py-2
-              text-sm text-gray-100 placeholder:text-muted focus:outline-none focus:border-purple"
-            />
-          </div>
-          <div className="flex items-center gap-4">
-            <button className="relative text-muted hover:text-white">
-              <Bell size={20} />
-              <span className="absolute -top-1 -right-1 w-2 h-2 bg-coral rounded-full" />
-            </button>
-            <div className="w-9 h-9 rounded-full bg-brand-gradient flex items-center
-              justify-center text-sm font-semibold text-white">
-              A
-            </div>
-          </div>
+          <SearchBar />
+          <ProfileMenu />
         </header>
 
         <main className="flex-1 overflow-y-auto p-8">
