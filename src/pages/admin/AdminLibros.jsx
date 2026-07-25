@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Plus, Pencil, Trash2 } from "lucide-react";
 import DataTable from "../../components/admin/DataTable";
 import Modal from "../../components/admin/Modal";
@@ -17,6 +18,20 @@ export default function AdminLibros() {
   const [editingLibro, setEditingLibro] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [saving, setSaving] = useState(false);
+
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (location.state?.editLibroId && libros) {
+      const libro = libros.find((l) => l.libro_id === location.state.editLibroId);
+      if (libro) {
+        setEditingLibro(libro);
+        setModalOpen(true);
+      }
+      navigate(location.pathname, { replace: true, state: {} });
+    }
+  }, [location.state, libros, navigate, location.pathname]);
 
   const openCreate = () => { setEditingLibro(null); setModalOpen(true); };
   const openEdit = (libro) => { setEditingLibro(libro); setModalOpen(true); };
